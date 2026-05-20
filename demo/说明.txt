@@ -1,0 +1,25 @@
+parsePart是语法分析部分
+SemanticPart是语义分析部分
+midcode是中间代码生成部分
+TargetCodePart是MIPS目标代码生成部分
+optimization是优化部分，目前只有常量表达式优化
+token是词法分析部分
+include中有头文件和声明的结构体
+main是主函数（语法和语义）
+
+产生token可执行文件 g++ -std=c++14 tokenPart/token.cpp -o token
+
+产生main可执行文件 g++ -std=c++14 main.cpp ./parsePart/parsePart.cpp ./SemanticPart/Semantic.cpp ./MidCodePart/midcode.cpp ./MidCodePart/midCodePro.cpp ./optimization/constOptimization.cpp ./TargetCodePart/TargetCode.cpp -o parser
+
+运行 `token` 后会根据 `source.txt` 生成 `token.txt`
+运行 `parser` 后会依次完成语法分析、语义分析、中间代码生成、常量优化、MIPS目标代码生成
+生成的MIPS文件名为 `mips.asm`，输出在 demo 目录下，可直接放到 MARS 中运行
+
+当前MIPS目标代码模块主要支持：
+整数常量/变量
+赋值、加减乘除、<、=
+if-else、while
+read、write
+值参过程调用
+
+文件夹里面不要动，里面文件包含用的是相对路径，改了就乱了
